@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Flight Simulator Launcher</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Flight Sim"><meta name="theme-color" content="#0a1220">
+
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#070d18;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Roboto,system-ui,sans-serif}
+body{background:radial-gradient(1200px 600px at 70% -10%,#1d3f73 0,transparent 60%),radial-gradient(900px 500px at 0% 10%,#16305a 0,transparent 55%),#070d18;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;align-items:center;gap:14px;margin:6px 0 22px}.logo{width:54px;height:54px;border-radius:14px;background:linear-gradient(#3f86d6,#1b3f9a);display:grid;place-items:center;box-shadow:0 8px 24px #0006}
+.logo svg{width:32px;height:32px;fill:#fff}h1{margin:0;font-size:28px;letter-spacing:.3px}.sub{opacity:.7;font-size:14px;margin-top:2px}
+.hero{display:flex;gap:14px;flex-wrap:wrap;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);border-radius:20px;padding:18px 20px;margin-bottom:22px}
+.hero .t{flex:1;min-width:230px}.hero b{font-size:19px;display:block}.hero span{opacity:.75;font-size:14px;line-height:1.5}
+.btn{border:0;border-radius:12px;padding:12px 22px;font:600 15px inherit;font-family:inherit;cursor:pointer;color:#fff;background:rgba(118,118,128,.35)}.btn.p{background:#0a84ff}.btn.g{background:#30d158;color:#06210f}.btn:hover{filter:brightness(1.12)}.btn.s{padding:8px 14px;font-size:13px}
+h2{font-size:13px;letter-spacing:2px;opacity:.65;margin:26px 0 12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:rgba(40,46,62,.7);border:1px solid rgba(255,255,255,.1);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 30px #0005;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.3)}.card.rec{border-color:#30d158;box-shadow:0 0 0 2px #30d15855,0 10px 30px #0005}
+.art{height:130px;position:relative;display:grid;place-items:center;overflow:hidden}.art svg{width:90px;height:90px;fill:#fff;filter:drop-shadow(0 8px 10px #0005)}
+.tag{position:absolute;top:10px;left:10px;font:700 11px inherit;font-family:inherit;padding:3px 10px;border-radius:7px;background:#0008;letter-spacing:.5px}.tag.cur{background:#30d158;color:#06210f}.tag.rc{left:auto;right:10px;background:#f5b800;color:#111}
+.body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column;gap:6px}.body b{font-size:18px}.ver{opacity:.6;font-size:12px}
+.body p{margin:2px 0 6px;font-size:13.5px;line-height:1.5;opacity:.85}ul{margin:0 0 8px;padding-left:18px;font-size:13px;line-height:1.5;opacity:.8}
+.acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.a1{background:linear-gradient(135deg,#2b6fd0,#7fb4ea)}.a2{background:linear-gradient(135deg,#1d2b4a,#e0784a)}.a3{background:linear-gradient(135deg,#27324a,#6b8fcf)}.a4{background:linear-gradient(135deg,#02050c,#1d4a8f)}.a5{background:linear-gradient(135deg,#6b8a5a,#c8d9e8)}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 6px;border-bottom:1px solid rgba(255,255,255,.1)}td:last-child{text-align:right}.ok{color:#30d158;font-weight:700}.no{color:#ff6b6b;font-weight:700}.mid{color:#f5b800;font-weight:700}
+.box{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:6px 16px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.tips .box{padding:14px 16px;font-size:13.5px;line-height:1.55}.tips b{display:block;margin-bottom:4px;font-size:15px}
+kbd{background:rgba(255,255,255,.14);border-radius:5px;padding:1px 7px;font:600 12px ui-monospace,monospace}
+footer{opacity:.5;font-size:12.5px;margin-top:34px;line-height:1.6}
+#launching{position:fixed;inset:0;background:rgba(7,13,24,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:50}
+#launching .bar{width:min(320px,70vw);height:8px;border-radius:4px;background:rgba(255,255,255,.15);overflow:hidden}#launching .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#6ee79a,#f5c518);transition:width 1.1s ease}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}.chip.cur{background:#0a84ff;border-color:#0a84ff}.chip:hover{filter:brightness(1.2)}
+select{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:8px 10px;font:inherit;margin-left:6px}select option{color:#000}label{font-size:14px;opacity:.9}
+#auto{position:fixed;inset:0;background:rgba(7,13,24,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:60;text-align:center}
+</style></head><body>
+<div id="launching"><div class="logo"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><b id="lname" style="font-size:20px">Launching\u2026</b><div class="bar"><i id="lbar"></i></div><span style="opacity:.6;font-size:13px">Preparing your flight</span></div>
+<div id="auto"><div class="logo"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><b style="font-size:20px" id="autoT"></b><span style="opacity:.7" id="autoS"></span><div style="display:flex;gap:10px"><button class="btn g" id="autoGo">Launch now</button><button class="btn" id="autoStay">Stay in launcher</button></div></div>
+<div class="wrap">
+<header><div class="logo"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div><div><h1>Flight Simulator</h1><div class="sub">Launcher \u00b7 pick a version and take off</div></div></header>
+<div class="hero"><div class="t"><b id="heroT">Welcome, pilot</b><span id="heroS">Detecting your device\u2026</span></div><button class="btn g" id="heroBtn">Launch recommended</button><button class="btn" id="lastBtn" style="display:none">Continue last version</button></div>
+<h2>CHANGE VERSION</h2><div class="box" style="padding:14px 16px"><div class="chips" id="chips"></div><div style="margin-top:14px;display:flex;gap:18px;flex-wrap:wrap;align-items:center"><label>Default version <select id="defSel"></select></label><label><input type="checkbox" id="autoChk"> Open the default version automatically (3 second countdown)</label></div></div>
+<h2>VERSIONS</h2><div class="grid" id="grid"></div>
+<h2>COMPATIBILITY CHECK</h2><div class="box"><table id="chk"></table></div>
+<h2>TIPS</h2><div class="tips">
+<div class="box"><b>\ud83d\udcf1 Install on iPhone</b>Open this page in Safari, tap <b style="display:inline">Share</b>, then <b style="display:inline">Add to Home Screen</b>. Launch the iPhone version for the best controls, then turn your phone sideways.</div>
+<div class="box"><b>\ud83e\udd16 Android</b>In Chrome tap the \u22ee menu, then <b style="display:inline">Install app</b> or <b style="display:inline">Add to Home screen</b>. Use the standard version.</div>
+<div class="box"><b>\ud83d\udcbb PC / Mac</b>Use the standard version with a keyboard: <kbd>W</kbd><kbd>S</kbd> pitch, <kbd>A</kbd><kbd>D</kbd> roll, <kbd>R</kbd><kbd>F</kbd> throttle, <kbd>Z</kbd> ATC, <kbd>Y</kbd> systems. Press <kbd>Esc</kbd> for the menu.</div>
+<div class="box"><b>\ud83d\udcbe Your progress</b>XP, levels, liveries and records are saved in this browser and shared by every version on this site. Clearing browser data resets them.</div></div>
+<footer>Online multiplayer needs this site to be hosted (it is, if you are reading this on GitHub Pages). Same-device rooms work in any version by opening two tabs.</footer>
+</div>
+<script>
+const VERSIONS=[{"id": "play", "name": "Flight Simulator", "ver": "v3.0", "tag": "CURRENT", "cur": true, "for": "PC \u00b7 Mac \u00b7 Android \u00b7 tablets", "art": "a1", "url": "https://claude.ai/artifact/RHLNwsqBhnC8b6cBqd4XXn", "desc": "The full game with every feature.", "list": ["8 aircraft: Cessna, A320 (full cockpit), Fighter, Jumbo, Hypersonic X, Helicopter, Spaceship, Paper Plane", "Story missions, Ring Race, Dogfight, Landing and Speed challenges", "ATC tower radio with voice, systems panel, autopilot, air refueling", "Local and online multiplayer, XP levels and liveries"]}, {"id": "iphone", "name": "iPhone Edition", "ver": "v3.0", "tag": "IPHONE", "cur": true, "for": "iPhone \u00b7 iPad", "art": "a2", "url": "https://claude.ai/artifact/9cPBFh6syCihxKGqqAJn2p", "desc": "Same game with an iOS look and settings made for iPhone.", "list": ["Safe-area aware touch controls and glass menus", "Lower detail for smooth play, sound unlock for iOS", "Install to the home screen for fullscreen", "Rotate-to-landscape prompt"]}, {"id": "v29", "name": "Paper Plane build", "ver": "v2.9", "tag": "ARCHIVE", "cur": false, "for": "PC \u00b7 Android", "art": "a3", "url": "https://claude.ai/artifact/RXvfwKFGc4E3xFu9txL7mo", "desc": "Previous release, before the ATC radio.", "list": ["8 aircraft including the Paper Plane glider", "Missions, dogfight, ring race, multiplayer"]}, {"id": "v28", "name": "Spaceship build", "ver": "v2.8", "tag": "ARCHIVE", "cur": false, "for": "PC \u00b7 Android", "art": "a4", "url": "https://claude.ai/artifact/8ywhzvAWnjHQrf6zDKJytv", "desc": "Earlier release with space flight.", "list": ["7 aircraft up to the Spaceship", "Effects: contrails, afterburners, sonic boom, nav lights", "Keyboard test"]}, {"id": "v1", "name": "Classic", "ver": "v1.0", "tag": "ARCHIVE", "cur": false, "for": "PC \u00b7 Android", "art": "a5", "url": "https://claude.ai/artifact/Wu4n54PKBsn1UGTJAv79x5", "desc": "The early build where it all started.", "list": ["Cessna, A320 and Fighter", "Endless world, airports, challenges"]}];
+const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAndroid=/Android/i.test(ua),isTouch=navigator.maxTouchPoints>0||'ontouchstart' in window;
+const PL='<svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
+const recId=isIOS?'iphone':'play';let last=null;try{last=localStorage.getItem('fs-last')}catch(e){}
+const FORCE_TAB=true;
+function launch(v,newTab){try{localStorage.setItem('fs-last',v.id)}catch(e){}
+ if(newTab||FORCE_TAB){window.open(v.url,'_blank');return}
+ document.getElementById('lname').textContent='Launching '+v.name+'\u2026';const L=document.getElementById('launching');L.style.display='flex';setTimeout(()=>{document.getElementById('lbar').style.width='100%'},30);setTimeout(()=>{location.href=v.url},1150)}
+const grid=document.getElementById('grid');
+let def='auto',auto=false;try{def=localStorage.getItem('fs-default')||'auto';auto=localStorage.getItem('fs-auto')==='1'}catch(e){}
+function setDef(id){def=id;try{localStorage.setItem('fs-default',id)}catch(e){}renderCards();renderChange()}
+function renderCards(){grid.innerHTML='';VERSIONS.forEach(v=>{const c=document.createElement('div');c.className='card'+(v.id===recId?' rec':'');
+ c.innerHTML='<div class="art '+v.art+'">'+PL+'<span class="tag '+(v.cur?'cur':'')+'">'+v.tag+'</span>'+(v.id===recId?'<span class="tag rc">RECOMMENDED</span>':'')+'</div><div class="body"><b>'+v.name+'</b><div class="ver">'+v.ver+' \u00b7 '+v.for+'</div><p>'+v.desc+'</p><ul>'+v.list.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="acts"></div></div>';
+ const a=c.querySelector('.acts'),b1=document.createElement('button');b1.className='btn p';b1.textContent='\u25b6 Launch';b1.onclick=()=>launch(v,false);const b2=document.createElement('button');b2.className='btn s';b2.textContent='New tab';b2.onclick=()=>launch(v,true);const b3=document.createElement('button');b3.className='btn s';b3.textContent=def===v.id?'\u2605 Default':'\u2606 Set default';b3.onclick=()=>setDef(def===v.id?'auto':v.id);a.append(b1,b2,b3);grid.append(c)})}renderCards();
+const rec=VERSIONS.find(v=>v.id===recId)||VERSIONS[0];
+document.getElementById('heroT').textContent=isIOS?'iPhone / iPad detected':isAndroid?'Android detected':isTouch?'Touch screen detected':'Computer detected';
+document.getElementById('heroS').textContent='Recommended: '+rec.name+' ('+rec.ver+'). You can still launch any version below.';
+document.getElementById('heroBtn').onclick=()=>launch(rec,false);
+const lv=VERSIONS.find(v=>v.id===last);if(lv){const b=document.getElementById('lastBtn');b.style.display='';b.textContent='Continue: '+lv.name;b.onclick=()=>launch(lv,false)}
+// change version: quick chips, default version, optional auto launch
+function getDef(){return VERSIONS.find(v=>v.id===def)||rec}
+function renderChange(){const ch=document.getElementById('chips');ch.innerHTML='';VERSIONS.forEach(v=>{const b=document.createElement('button');b.className='chip'+(v.id===last?' cur':'');b.textContent=v.ver+' \u00b7 '+v.name;b.onclick=()=>launch(v,false);ch.append(b)});
+ const s=document.getElementById('defSel');s.innerHTML='<option value="auto">Auto (recommended for this device)</option>'+VERSIONS.map(v=>'<option value="'+v.id+'">'+v.ver+' \u00b7 '+v.name+'</option>').join('');s.value=def;
+ document.getElementById('autoChk').checked=auto;document.getElementById('heroBtn').textContent=def==='auto'?'Launch recommended':'Launch default ('+getDef().ver+')';document.getElementById('heroBtn').onclick=()=>launch(getDef(),false)}
+document.getElementById('defSel').onchange=e=>setDef(e.target.value);
+document.getElementById('autoChk').onchange=e=>{auto=e.target.checked;try{localStorage.setItem('fs-auto',auto?'1':'0')}catch(x){}};
+renderChange();
+{let sameOrigin=false;try{sameOrigin=document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+ if(!FORCE_TAB&&auto&&!/[?&]stay/.test(location.search)&&!sameOrigin){const v=getDef();let n=3;const A=document.getElementById('auto');A.style.display='flex';document.getElementById('autoT').textContent='Launching '+v.name+' in '+n;document.getElementById('autoS').textContent=v.ver+' \u00b7 your default version';
+  const tm=setInterval(()=>{n--;if(n<=0){clearInterval(tm);launch(v,false)}else document.getElementById('autoT').textContent='Launching '+v.name+' in '+n},1000);
+  document.getElementById('autoGo').onclick=()=>{clearInterval(tm);launch(v,false)};document.getElementById('autoStay').onclick=()=>{clearInterval(tm);A.style.display='none'}}}
+// compatibility check
+function t(f){try{return f()}catch(e){return false}}
+const gl=t(()=>{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))});
+const ls=t(()=>{localStorage.setItem('fs-t','1');localStorage.removeItem('fs-t');return true});
+let pad='mid';try{navigator.getGamepads&&navigator.getGamepads();pad=navigator.getGamepads?'ok':'no'}catch(e){pad='no'}
+const rows=[['3D graphics (WebGL)',gl?'ok':'no',gl?'Supported':'Not supported \u2014 the game cannot run'],['Saved progress (storage)',ls?'ok':'no',ls?'Works':'Blocked \u2014 progress will not save'],['Sound (Web Audio)',window.AudioContext||window.webkitAudioContext?'ok':'no',window.AudioContext||window.webkitAudioContext?'Supported':'Not supported'],
+['Touch controls',isTouch?'ok':'mid',isTouch?'Touch screen found':'No touch screen (keyboard play)'],['Gamepad',pad,pad==='ok'?'Supported':'Blocked here'],['Fullscreen',document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen?'ok':'mid',document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen?'Supported':'Not on iPhone Safari \u2014 install to the home screen instead'],
+['ATC voice (speech)',t(()=>'speechSynthesis' in window)?'ok':'mid',t(()=>'speechSynthesis' in window)?'Supported':'Text only'],['Same-device multiplayer',typeof BroadcastChannel!=='undefined'?'ok':'mid',typeof BroadcastChannel!=='undefined'?'Supported (two tabs)':'Not supported'],['Online multiplayer',typeof RTCPeerConnection!=='undefined'?'ok':'no',typeof RTCPeerConnection!=='undefined'?'Supported (needs a hosted site)':'Not supported']];
+document.getElementById('chk').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td class="'+r[1]+'">'+(r[1]==='ok'?'\u2714 ':r[1]==='no'?'\u2718 ':'\u25cf ')+r[2]+'</td></tr>').join('')+'<tr><td>Screen</td><td>'+screen.width+'\u00d7'+screen.height+' @'+(window.devicePixelRatio||1)+'x</td></tr>';
+if(!gl)document.getElementById('heroS').textContent='Warning: your browser does not support WebGL, so the game may not start.';
+</script></body></html>
