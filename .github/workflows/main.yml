@@ -1,39 +1,44 @@
-name: Deploy static content to Pages
+name: Build and Deploy 6 Artifacts
 
 on:
   push:
-    branches: ["main"]
-  workflow_dispatch:
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: "pages"
-  cancel-in-progress: false
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-      - name: Setup Pages
-        uses: actions/configure-pages@v5
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+
+      # Replace with your actual build commands
+      - name: Build 6 files
+        run: |
+          mkdir -p dist
+          touch dist/file{1..6}.txt
+
+      - name: Upload 6 artifacts
+        uses: actions/upload-artifact@v4
         with:
-          path: '.'
+          name: my-6-artifacts
+          path: |
+            dist/file1.txt
+            dist/file2.txt
+            dist/file3.txt
+            dist/file4.txt
+            dist/file5.txt
+            dist/file6.txt
 
   deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-latest
     needs: build
+    runs-on: ubuntu-latest
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ./downloaded-artifacts
+
+      # Replace this step with your deployment target (GitHub Pages, AWS, SSH, etc.)
+      - name: Deploy artifacts
+        run: |
+          ls -R ./downloaded-artifacts
+          echo "Deploy commands go here"
